@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .clock-container {
+      background: #fff;
+      padding: 30px 50px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .clock-container:hover {
+      transform: scale(1.05);
+    }
+
+    .time {
+      font-size: 70px;
+      color: #ff69b4;
+      letter-spacing: 2px;
+      text-shadow: 2px 3px 6px rgba(255, 105, 180, 0.3);
+    }
+
+    .date {
+      font-size: 20px;
+      color: #666;
+      margin-top: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-toggle {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff80ab, #ff4081);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 4px 10px rgba(255, 64, 129, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn-toggle:hover {
+      transform: scale(1.1) rotate(3deg);
+      box-shadow: 0 8px 15px rgba(255, 64, 129, 0.6);
+    }
+
+    .btn-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .heart {
+      position: absolute;
+      bottom: 10px;
+      font-size: 16px;
+      color: #ff4081;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <div class="time" id="time"></div>
+    <div class="date" id="date"></div>
+    <button class="btn-toggle" id="toggleFormat">Switch to 24-Hour </button>
+  </div>
+
+  <script>
+    let is24Hour = false;
+
+    function updateClock() {
+      const now = new Date();
+
+      // Get time parts
+      let hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      let ampm = '';
+      if (!is24Hour) {
+        ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+      }
+
+     const timeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}${!is24Hour ? ' ' + ampm : ''}`;
+
+
+      // Format date
+      const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+      const dateStr = now.toLocaleDateString(undefined, options);
+
+      // Display time and date
+      document.getElementById('time').textContent = timeStr;
+      document.getElementById('date').textContent = dateStr;
+
+      // Update again after 1 second
+      setTimeout(updateClock, 1000);
+    }
+
+    // Toggle button
+    document.getElementById('toggleFormat').addEventListener('click', () => {
+      is24Hour = !is24Hour;
+      document.getElementById('toggleFormat').textContent = is24Hour ? "Switch to 12-Hour 🌸" : "Switch to 24-Hour 💫";
+      updateClock();
+    });
+
+    // Start clock
+    updateClock();
+  </script>
+</body>
+</html>
